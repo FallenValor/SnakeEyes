@@ -10,6 +10,6 @@ public class GameOverUITest : MonoBehaviour
 
     public void MainMenu()
     {
-        SceneManager.LoadScene("Scenes/MainMenu");
+        SceneManager.LoadScene("Scenes/AlphaMainMenu");
     }
 }
