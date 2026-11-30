@@ -1,3 +1,5 @@
 ﻿<Solution>
+  <Project Path="BKPureNature.PureVolumetricFog.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="BKPureNature.PureVolumetricFog.csproj" />
 </Solution>
