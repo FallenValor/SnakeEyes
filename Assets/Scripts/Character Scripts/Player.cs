@@ -25,7 +25,7 @@ public class Player : Combatant
     [SerializeField] float cardOffsetX = 10;
     [SerializeField] float cardOffsetY = 10;
 
-    [SerializeField] CardRealizer realizer;
+    [SerializeField] public CardRealizer realizer;
 
 
     public int maxHealth = 30;

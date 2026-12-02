@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using Unity.Collections;
@@ -8,6 +9,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.U2D.IK;
 
 public class CardRealizer : MonoBehaviour
 {
@@ -298,6 +300,11 @@ public class CardRealizer : MonoBehaviour
         enemy.gameObject.SetActive(false);
         button.SetActive(false);
         button2.SetActive(false);
+        List<CardUIObject> doomed = FindObjectsByType<CardUIObject>().ToList();
+        foreach(CardUIObject cd in doomed)
+        {
+            Destroy(cd.gameObject);
+        }
         for(int i = 0; i < 3; i++)
         {
             var up = Instantiate(upgradeCardWave, player.UIcanvas.transform);
@@ -317,6 +324,11 @@ public class CardRealizer : MonoBehaviour
         enemy.gameObject.SetActive(false);
         button.SetActive(false);
         button2.SetActive(false);
+        List<CardUIObject> doomed = FindObjectsByType<CardUIObject>().ToList();
+        foreach(CardUIObject cd in doomed)
+        {
+            Destroy(cd.gameObject);
+        }
         for(int i = 0; i < 3; i++)
         {
             var up = Instantiate(upgradeCard, player.UIcanvas.transform);
@@ -335,33 +347,33 @@ public class CardRealizer : MonoBehaviour
         {
             var up = Instantiate(upgradeCardAdd, player.UIcanvas.transform);
             up.transform.Translate((upgradeSpace * i) - upgradeSpace, 0, 0);
-            up.GetComponent<CardUIObjectAdd>().player = player;
-            up.GetComponent<CardUIObjectAdd>().controller = this;
+            up.GetComponent<CardUIObject>().player = player;
+            up.GetComponent<CardUIObject>().function = 1;
             switch(UnityEngine.Random.Range(1,9))
             {
                 case 1:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Attack, 8, 2);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Attack, 8, 2);
                 break;
                 case 2:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Shield, 8, 2);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Shield, 8, 2);
                 break;
                 case 3:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Heal, 20, 3);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Heal, 20, 3);
                 break;
                 case 4:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Poison, 4, 3);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Poison, 4, 3);
                 break;
                 case 5:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Evade, 1, 1);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Evade, 1, 1);
                 break;
                 case 6:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Freeze, 1, 2);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Freeze, 1, 2);
                 break;
                 case 7:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Focus, 2, 1);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Focus, 2, 1);
                 break;
                 case 8:
-                up.GetComponent<CardUIObjectAdd>().card = new Card(GameAction.Feint, 2, 1);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Feint, 2, 1);
                 break;
             }
             upgrades.Add(up);
@@ -379,10 +391,10 @@ public class CardRealizer : MonoBehaviour
             var up = Instantiate(upgradeCardUpgrade, player.UIcanvas.transform);
             up.transform.Translate(0, 300, 0);
             up.transform.Translate((upgradeSpace * (i % 8)) - upgradeSpace * 4, Mathf.Floor(i / 8) * -220, 0);
-            up.GetComponent<CardUIObjectUpgrade>().card = player.deck[i];
-            up.GetComponent<CardUIObjectUpgrade>().controller = this;
+            up.GetComponent<CardUIObject>().card = player.deck[i];
+            up.GetComponent<CardUIObject>().function = 2;
             upgrades.Add(up);
-            up.GetComponent<CardUIObjectUpgrade>().player = player;
+            up.GetComponent<CardUIObject>().player = player;
         }
     }
     public void UpgradeShopEnd()

@@ -38,7 +38,7 @@ public class CardUIObject : MonoBehaviour
     [SerializeField] List<Sprite> cardSpriteValues;
     [SerializeField] Sprite cardSpriteCircle;
     [SerializeField] Sprite cardSpriteBorder;
-
+    public int function = 0;
     bool played = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -142,23 +142,58 @@ public class CardUIObject : MonoBehaviour
 
     public void OnClick()
     {
-        //Debug.Log("Clicked.");
-        if (!card.played)
+        switch(function)
         {
-            if (FindAnyObjectByType<Player>().mana >= card.cost)
-            {
-                
-                buttonText.text = "Recall";
-                card.played = true;
-                FindAnyObjectByType<Player>().mana -= card.cost;
-            }
+            case 0:
+                if (!card.played)
+                {
+                    if (FindAnyObjectByType<Player>().mana >= card.cost)
+                    {
+                        
+                        buttonText.text = "Recall";
+                        card.played = true;
+                        FindAnyObjectByType<Player>().mana -= card.cost;
+                    }
+                }
+                else
+                {
+                    buttonText.text = "Play";
+                    card.played = false;
+                    FindAnyObjectByType<Player>().mana += card.cost;
+                }
+            break;
+            case 1:
+                player.deck.Add(card);
+                player.realizer.UpgradeShopEnd();
+            break;
+            case 2:
+                if(!card.upgraded)
+                {
+                    switch(card.action)
+                    {
+                        case GameAction.Attack:
+                        case GameAction.Shield:
+                        case GameAction.Poison:
+                        case GameAction.Feint:
+                        card.value += 2;
+                        break;
+                        case GameAction.Heal:
+                        card.value += 5;
+                        card.cost -= 1;
+                        break;
+                        case GameAction.Evade:
+                        case GameAction.Freeze:
+                        case GameAction.Focus:
+                        card.value += 1;
+                        break;
+
+                    }
+                    card.upgraded = true;
+                    player.realizer.UpgradeShopEnd();
+                }
+            break;
         }
-        else
-        {
-            buttonText.text = "Play";
-            card.played = false;
-            FindAnyObjectByType<Player>().mana += card.cost;
-        }
+        
     }
 
     void OnDestroy()
