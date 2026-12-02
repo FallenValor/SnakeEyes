@@ -4,6 +4,7 @@ using System.Diagnostics.Metrics;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Player : Combatant
 {
@@ -93,6 +94,7 @@ public class Player : Combatant
             cardObjs.Add(cd);
             cd.transform.Translate(new Vector3((counter * cardSpread) + cardOffsetX, cardOffsetY, 0) );
             cd.GetComponent<CardUIObject>().player = this;
+            //cd.GetComponent<CardUIObject>().basePos = new Vector3(0,0, 0);
             counter += 1;
             //print(card.action + " " + card.value);
         }

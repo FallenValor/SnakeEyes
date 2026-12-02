@@ -11,6 +11,8 @@ public class CardUIObject : MonoBehaviour
 {
     public Card card;
     public Player player;
+    int offset = 0;
+    //public Vector3 basePos;
     [SerializeField] TMP_Text nameText;
     [SerializeField] TMP_Text buttonText;
 
@@ -42,12 +44,13 @@ public class CardUIObject : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        //basePos = transform.position;
     }
 
     // Update is called once per frame
     void Update()
     {
+        //transform.position = basePos; //new Vector3((basePos.x - transform.position.x) / 8, (basePos.y - transform.position.y) / 8,(basePos.z - transform.position.z) / 8);
         int valChange = 1;
         switch (card.action)
         {
@@ -106,14 +109,28 @@ public class CardUIObject : MonoBehaviour
         }
         valueText.text = (card.value * valChange).ToString();
         cardCost.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteCosts[card.cost - 1];
-        if (card.played && buttonText.text != "Recall")
+        if (card.played)
         {
-            transform.Translate(new Vector3(0, 50, 0));
+            if(offset < 50)
+            {
+                if(50 - offset > 0.01)
+                {
+                    transform.Translate(new Vector3(0, (50 - offset) / 2, 0));
+                    offset += (50 - offset) / 2;
+                }
+            }
             buttonText.text = "Recall";
         }
-        if (!card.played && buttonText.text != "Play")
+        if (!card.played)
         {
-            transform.Translate(new Vector3(0, -50, 0));
+            if(offset > 0)
+            {
+                if(offset - 0 > 0.01)
+                {
+                    transform.Translate(new Vector3(0, -(offset - 0) / 2, 0));
+                    offset -= (offset - 0) / 2;
+                }
+            }
             buttonText.text = "Play";
         }
     }
@@ -130,7 +147,7 @@ public class CardUIObject : MonoBehaviour
         {
             if (FindAnyObjectByType<Player>().mana >= card.cost)
             {
-                transform.Translate(new Vector3(0, 50, 0));
+                
                 buttonText.text = "Recall";
                 card.played = true;
                 FindAnyObjectByType<Player>().mana -= card.cost;
@@ -138,7 +155,6 @@ public class CardUIObject : MonoBehaviour
         }
         else
         {
-            transform.Translate(new Vector3(0, -50, 0));
             buttonText.text = "Play";
             card.played = false;
             FindAnyObjectByType<Player>().mana += card.cost;
