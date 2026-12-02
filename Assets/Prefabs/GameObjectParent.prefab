@@ -881,7 +881,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3147476799179134237
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1018,7 +1018,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &9021840193031147676
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1235,6 +1235,31 @@ MonoBehaviour:
     played: 0
     cost: 1
     upgraded: 0
+  - action: 3
+    value: 4
+    played: 0
+    cost: 3
+    upgraded: 0
+  - action: 4
+    value: 1
+    played: 0
+    cost: 2
+    upgraded: 0
+  - action: 4
+    value: 1
+    played: 0
+    cost: 2
+    upgraded: 0
+  - action: 6
+    value: 1
+    played: 0
+    cost: 1
+    upgraded: 0
+  - action: 6
+    value: 1
+    played: 0
+    cost: 1
+    upgraded: 0
   discard: []
   cardObjs: []
   statuses: {fileID: 3272751705359062074}
@@ -1243,7 +1268,7 @@ MonoBehaviour:
   cardSpread: 180
   cardOffsetX: -1030
   cardOffsetY: -330
-  realizer: {fileID: 0}
+  realizer: {fileID: 3939747734995125229}
   maxHealth: 30
   mana: 0
   manaFill: 1
@@ -1302,8 +1327,8 @@ MonoBehaviour:
   button2: {fileID: 6197361893709268497}
   upgradeCard: {fileID: 4343740730075922494, guid: dfdcd621824d4b340b29432d670884ad, type: 3}
   upgradeCardWave: {fileID: 4343740730075922494, guid: e51776fa524d86448b2701b6e85c9626, type: 3}
-  upgradeCardAdd: {fileID: 4343740730075922494, guid: 219a3afa5d885224bad9eee8629091b0, type: 3}
-  upgradeCardUpgrade: {fileID: 4343740730075922494, guid: a8f906086fffe7f4da73c52c5a78e588, type: 3}
+  upgradeCardAdd: {fileID: 4343740730075922494, guid: e868abb3c93396b40a24bfe80f88800b, type: 3}
+  upgradeCardUpgrade: {fileID: 4343740730075922494, guid: e868abb3c93396b40a24bfe80f88800b, type: 3}
   upgrades: []
   upgradeSpace: 200
   canvas: {fileID: 401511970875941759}
@@ -1680,7 +1705,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7043689910394268172
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2498,7 +2523,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1232818960121860416
 RectTransform:
   m_ObjectHideFlags: 0
