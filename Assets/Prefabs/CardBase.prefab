@@ -913,6 +913,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9031a25350d9c3441a98dea3aee3c2de, type: 3}
   - {fileID: 21300000, guid: a9003a2ab3efde247869c1eccac74a30, type: 3}
   - {fileID: 21300000, guid: d31a42cc56fbd0840924f1b375eebfe6, type: 3}
+  - {fileID: 21300000, guid: d31a42cc56fbd0840924f1b375eebfe6, type: 3}
   cardSpriteDecos:
   - {fileID: 21300000, guid: 7c28d6613e7d97f40a897baadbb0cc3f, type: 3}
   - {fileID: 21300000, guid: f4b90dfe89c7d9a43b5d4f522d9ddaef, type: 3}
