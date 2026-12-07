@@ -42,4 +42,4 @@ MonoBehaviour:
   baseHealth: 80
   attack: 1
   defense: 1
-  modelPrefab: {fileID: 7274983999402447085, guid: e73319feb9ceff04c808326929f25b3c, type: 3}
+  modelPrefab: {fileID: 2852977858511261204, guid: f220b998fbc63a1458d038014037f804, type: 3}
