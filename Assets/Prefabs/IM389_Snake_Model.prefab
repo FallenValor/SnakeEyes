@@ -56,26 +56,26 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5200690599025737845}
     - targetCorrespondingSourceObject: {fileID: 7036213049465896255, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 272948618123961435}
-    - targetCorrespondingSourceObject: {fileID: 7607557985854582600, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5951782834008768375}
   m_SourcePrefab: {fileID: 100100000, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
---- !u!1 &4811463161240558605 stripped
+--- !u!1 &2852977858511261204 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 7607557985854582600, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
   m_PrefabInstance: {fileID: 3122887826779370309}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &5951782834008768375
+--- !u!95 &5200690599025737845
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4811463161240558605}
+  m_GameObject: {fileID: 2852977858511261204}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 4c7541e7a0986274b96cbcf37fd12a6c, type: 2}
