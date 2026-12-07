@@ -12,6 +12,7 @@ public class Player : Combatant
 
     public List<Card> deck = new List<Card>();
     public List<Card> discard = new List<Card>();
+    [SerializeField] GameObject handMenu;
 
 
     public List<GameObject> cardObjs = new List<GameObject>();
@@ -89,10 +90,10 @@ public class Player : Combatant
         }
         foreach(Card card in cards)
         {
-            GameObject cd = Instantiate(cardObject, UIcanvas.transform);
+            GameObject cd = Instantiate(cardObject, handMenu.transform);
             cd.GetComponent<CardUIObject>().Init(card);
             cardObjs.Add(cd);
-            cd.transform.Translate(new Vector3((counter * cardSpread) + cardOffsetX, cardOffsetY, 0) );
+            //cd.transform.Translate(new Vector3((counter * cardSpread) + cardOffsetX, cardOffsetY, 0) );
             cd.GetComponent<CardUIObject>().player = this;
             //cd.GetComponent<CardUIObject>().basePos = new Vector3(0,0, 0);
             counter += 1;

@@ -66,17 +66,19 @@ public class CardRealizer : MonoBehaviour
         }
         else
         {
-            string txt = "Next Action:\n";
+            string txt = "";
             switch (enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].action)
             {
                 case GameAction.Attack:
-                    txt += "Attack, " + enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].value.ToString() + " * " + enemy.Attack.ToString();
+                    enemy.indicator.spriteIndex = 0;
+                    txt = enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].value.ToString();
                     enemy.AttackPose();
-                    break;
+                break;
                 case GameAction.Shield:
-                    txt += "Shield, " + enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].value.ToString() + " * " + enemy.Defense.ToString();
+                    enemy.indicator.spriteIndex = 1;
+                    txt = enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].value.ToString();
                     enemy.AttackAnim();
-                    break;
+                break;
             }
             enemy.CardString.text = txt;
         }
@@ -193,6 +195,21 @@ public class CardRealizer : MonoBehaviour
                         delay = 0.3f;
                         Instantiate(anims[5],playerCanvas.transform);
                         break;
+                    case GameAction.Fireball:
+                        Fireball(player, enemy, player.cards[i].value);
+                        delay = 0.3f;
+                        Instantiate(anims[5],playerCanvas.transform);
+                        break;
+                    case GameAction.Thunder:
+                        Thunder(player, enemy, player.cards[i].value);
+                        delay = 0.3f;
+                        Instantiate(anims[5],playerCanvas.transform);
+                        break;
+                    case GameAction.Prayer:
+                        Prayer(enemy, player.cards[i].value);
+                        delay = 0.3f;
+                        Instantiate(anims[5],playerCanvas.transform);
+                        break;
                 }
                 yield return new WaitForSeconds(delay);
                 Card temp = player.cards[i];
@@ -263,7 +280,23 @@ public class CardRealizer : MonoBehaviour
     void Shield(Combatant defender, int val)
     {
         defender.Armor += val * defender.Defense;
+        defender.FreshShield = true;
     }
+    void Thunder(Combatant attacker, Combatant defender, int val)
+    {
+        Attack(attacker,defender, val);
+        defender.Frozen += val / 4;
+    }
+    void Fireball(Combatant attacker, Combatant defender, int val)
+    {
+        defender.Health -= val * attacker.Attack;
+        defender.Frozen += val / 4;
+    }
+    void Prayer(Combatant defender, int val)
+    {
+        defender.Prayer += val;
+    }
+
 
     void Heal(Combatant defender, int val)
     {
@@ -349,7 +382,7 @@ public class CardRealizer : MonoBehaviour
             up.transform.Translate((upgradeSpace * i) - upgradeSpace, 0, 0);
             up.GetComponent<CardUIObject>().player = player;
             up.GetComponent<CardUIObject>().function = 1;
-            switch(UnityEngine.Random.Range(1,9))
+            switch(UnityEngine.Random.Range(1,12))
             {
                 case 1:
                 up.GetComponent<CardUIObject>().card = new Card(GameAction.Attack, 8, 2);
@@ -375,6 +408,15 @@ public class CardRealizer : MonoBehaviour
                 case 8:
                 up.GetComponent<CardUIObject>().card = new Card(GameAction.Feint, 2, 1);
                 break;
+                case 9:
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Thunder, 2, 1);
+                break;
+                case 10:
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Fireball, 2, 1);
+                break;
+                case 11:
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Prayer, 2, 1);
+                break;
             }
             upgrades.Add(up);
         }
@@ -386,6 +428,23 @@ public class CardRealizer : MonoBehaviour
             Destroy(obj);
         }
         player.RepopulateDeck();
+        for(int i = 0; i < player.deck.Count; i++)
+        {
+            var up = Instantiate(upgradeCardUpgrade, player.UIcanvas.transform);
+            up.transform.Translate(0, 300, 0);
+            up.transform.Translate((upgradeSpace * (i % 8)) - upgradeSpace * 4, Mathf.Floor(i / 8) * -220, 0);
+            up.GetComponent<CardUIObject>().card = player.deck[i];
+            up.GetComponent<CardUIObject>().function = 2;
+            upgrades.Add(up);
+            up.GetComponent<CardUIObject>().player = player;
+        }
+    }
+    public void UpgradeCardMenu2()
+    {
+        foreach(GameObject obj in upgrades)
+        {
+            Destroy(obj);
+        }
         for(int i = 0; i < player.deck.Count; i++)
         {
             var up = Instantiate(upgradeCardUpgrade, player.UIcanvas.transform);

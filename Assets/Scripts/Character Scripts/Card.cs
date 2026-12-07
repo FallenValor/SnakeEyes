@@ -11,7 +11,9 @@ public enum GameAction
     Feint,
     Evade,
     Focus,
-    
+    Prayer,
+    Fireball,
+    Thunder
 }
 [System.Serializable]
 public class Card

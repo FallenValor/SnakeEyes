@@ -49,6 +49,19 @@ public class Combatant : MonoBehaviour
         get { return evade; }
         set { evade = value; }
     }
+    private bool FS;
+
+    public bool FreshShield
+    {
+        get { return FS; }
+        set { FS = value; }
+    }
+    private int pray;
+    public int Prayer
+    {
+        get { return pray; }
+        set { pray = value; }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -70,6 +83,15 @@ public class Combatant : MonoBehaviour
         {
             Frozen -= 1;
         }
+        if(FreshShield)
+        {
+            FreshShield = false;
+        }
+        else
+        {
+            Armor /= 2;
+        }
+        Health -= Prayer;
         StatusText();
     }
     public void StatusText()
