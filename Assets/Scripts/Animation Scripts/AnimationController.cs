@@ -11,7 +11,10 @@ public class AnimationController : MonoBehaviour
     void Start()
     {
         img.transform.Rotate(0,0,Random.Range(0, rotMax));
-        GameObject particls = Instantiate(parts,this.transform.position, Quaternion.identity);
+        if(parts != null)
+        {
+            GameObject particls = Instantiate(parts,this.transform.position, Quaternion.identity);
+        }
         StartCoroutine(End());
     }
 

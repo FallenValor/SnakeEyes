@@ -1572,7 +1572,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3954288092361436020}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.4861, y: 1.4861, z: 1.4861}
   m_ConstrainProportionsScale: 0
@@ -1606,7 +1606,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1845,31 +1845,6 @@ MonoBehaviour:
     played: 0
     cost: 1
     upgraded: 0
-  - action: 3
-    value: 4
-    played: 0
-    cost: 3
-    upgraded: 0
-  - action: 4
-    value: 1
-    played: 0
-    cost: 2
-    upgraded: 0
-  - action: 4
-    value: 1
-    played: 0
-    cost: 2
-    upgraded: 0
-  - action: 6
-    value: 1
-    played: 0
-    cost: 1
-    upgraded: 0
-  - action: 6
-    value: 1
-    played: 0
-    cost: 1
-    upgraded: 0
   discard: []
   handMenu: {fileID: 9095130459529563324}
   cardObjs: []
@@ -2070,6 +2045,7 @@ MonoBehaviour:
   upgradeSpace: 200
   canvas: {fileID: 401511970875941759}
   winui: {fileID: 8899576188863435862, guid: 1bbeccc4a2410634583e5689f5a871cd, type: 3}
+  waveui: {fileID: 8899576188863435862, guid: c2b7a17cc857dc24ebfdcf2d72e1b1e4, type: 3}
   anims:
   - {fileID: 6550347994419787084, guid: 7d21e103404546540869295e6eb12b41, type: 3}
   - {fileID: 7127376091894564442, guid: 225d799f81ae2ec4bb0f428d56a3bc68, type: 3}
@@ -2088,6 +2064,7 @@ MonoBehaviour:
   - {fileID: 6550347994419787084, guid: 5527ed53e2d2be64cb6b8f62aecd0e5f, type: 3}
   enemyCanvas: {fileID: 8089555908253752374}
   playerCanvas: {fileID: 6135880521959599621}
+  flash: {fileID: 7194752532409774430, guid: cff540c7538eba9489e7274b96499d1b, type: 3}
 --- !u!1 &5085234895323194985
 GameObject:
   m_ObjectHideFlags: 0
@@ -2459,7 +2436,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5535090274526604996}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.627}
+  m_LocalPosition: {x: 0, y: 0, z: 0.529}
   m_LocalScale: {x: 0.0914202, y: 0.0914202, z: 0.0914202}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2467,7 +2444,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 16.5, y: -5}
+  m_AnchoredPosition: {x: 16.5, y: -6.1}
   m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4697112323241836202
@@ -2861,7 +2838,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4801431454360841658
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2869,7 +2846,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5837446860697568886}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.6542, y: 1.6542, z: 1.6542}
   m_ConstrainProportionsScale: 0
@@ -3719,7 +3696,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7576450727738696974}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.546}
+  m_LocalPosition: {x: 0, y: 0, z: 0.424}
   m_LocalScale: {x: 0.0914202, y: 0.0914202, z: 0.0914202}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3727,7 +3704,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 19.3, y: -22.7}
+  m_AnchoredPosition: {x: 12.4, y: -13.8}
   m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3470632553587216373

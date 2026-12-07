@@ -195,6 +195,8 @@ public class CardUIObject : MonoBehaviour
                         case GameAction.Shield:
                         case GameAction.Poison:
                         case GameAction.Feint:
+                        case GameAction.Fireball:
+                        case GameAction.Thunder:
                         card.value += 2;
                         break;
                         case GameAction.Heal:
@@ -204,6 +206,7 @@ public class CardUIObject : MonoBehaviour
                         case GameAction.Evade:
                         case GameAction.Freeze:
                         case GameAction.Focus:
+                        case GameAction.Prayer:
                         card.value += 1;
                         break;
 

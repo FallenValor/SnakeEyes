@@ -60,6 +60,14 @@ public class UpgradeUI : MonoBehaviour
             controller.player.manaStartBonus += 1;
             break;
         }
-        controller.WinUI();
+        if(controller.enemy.enemyCounter >= 9)
+        {
+            controller.WinUI();
+        }
+        else
+        {
+            controller.WaveUI();
+        }
+        
     }
 }

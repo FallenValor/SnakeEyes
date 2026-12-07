@@ -83,11 +83,15 @@ public class Enemy : Combatant
     }
     public void AttackAnim()
     {
-        model.GetComponent<Animator>().SetInteger("Action", 1);
+        model.GetComponent<Animator>().SetInteger("Action", 2);
+    }
+    public void PoseFinish()
+    {
+        model.GetComponent<Animator>().SetInteger("Action", 0);
     }
     public void AttackPose()
     {
-        model.GetComponent<Animator>().SetInteger("Action", 2);
+        model.GetComponent<Animator>().SetInteger("Action", 1);
     }
 }
 
