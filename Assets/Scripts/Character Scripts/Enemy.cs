@@ -55,10 +55,12 @@ public class Enemy : Combatant
         {
             case GameAction.Attack:
             indicator.spriteIndex = 0;
+            txt = type[enemyCounter].actions[nextIndex].value.ToString();
             //AttackPose();
             break;
             case GameAction.Shield:
             indicator.spriteIndex = 1;
+            txt = type[enemyCounter].actions[nextIndex].value.ToString();
             //AttackAnim();
             break;
         }

@@ -78,7 +78,7 @@ public class CardUIObject : MonoBehaviour
                 nameText.text = "Poison";
                 descriptionText.text = "Poison - Deal " + (card.value * valChange).ToString() + " points of true damage. (This damage is not stopped by shield)";
                 cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[2];
-                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[2];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[0];
                 valChange = player.Attack;
                 break;
             case GameAction.Freeze:
@@ -108,20 +108,22 @@ public class CardUIObject : MonoBehaviour
             case GameAction.Thunder:
                 nameText.text = "Thunder";
                 descriptionText.text = "Thunder - Attack enemy for "+ (card.value).ToString() + " points of damage, and freeze them for " + (card.value / 4).ToString() + " turns.";
-                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
-                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
+                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[8];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[0];
+                valChange = player.Attack;
                 break;
             case GameAction.Fireball:
                 nameText.text = "Fireball";
-                descriptionText.text = "Focus - You will recieve "+ (card.value * valChange).ToString() + " additional mana next turn.";
-                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
-                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
+                descriptionText.text = "Fireball - Attack the enemy for "+ (card.value * valChange * 2).ToString() + " damage if the enemy has armor, but for " + (card.value * valChange / 2).ToString() + " damage if the enemy has none.";
+                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[7];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[0];
+                valChange = player.Attack;
                 break;
             case GameAction.Prayer:
                 nameText.text = "Prayer";
-                descriptionText.text = "Prayer - Adds "+ (card.value).ToString() + " Prayer point to enemy. Enemy takes as much damage as they have prayer points every turn until the end of the battle.";
-                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
-                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
+                descriptionText.text = "Prayer - Adds "+ (card.value).ToString() + " Prayer point(s) to enemy. Enemy takes as much damage as they have prayer points every turn until the end of the battle.";
+                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[9];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[2];
                 break;
 
         }
