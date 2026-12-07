@@ -447,6 +447,7 @@ MonoBehaviour:
   cards: []
   deck: []
   discard: []
+  handMenu: {fileID: 0}
   cardObjs: []
   statuses: {fileID: 0}
   cardObject: {fileID: 4343740730075922494, guid: e868abb3c93396b40a24bfe80f88800b, type: 3}
@@ -826,6 +827,7 @@ MonoBehaviour:
   nextIndex: 0
   enemyCounter: 0
   waveMultiplier: 1
+  indicator: {fileID: 0}
 --- !u!4 &421867407
 Transform:
   m_ObjectHideFlags: 0
@@ -2358,6 +2360,7 @@ MonoBehaviour:
   nextIndex: 0
   enemyCounter: 0
   waveMultiplier: 1
+  indicator: {fileID: 0}
 --- !u!4 &975647031
 Transform:
   m_ObjectHideFlags: 0
@@ -3351,6 +3354,7 @@ MonoBehaviour:
   nextIndex: 0
   enemyCounter: 0
   waveMultiplier: 1
+  indicator: {fileID: 0}
 --- !u!1 &1288338560
 GameObject:
   m_ObjectHideFlags: 0
@@ -3853,6 +3857,7 @@ MonoBehaviour:
   nextIndex: 0
   enemyCounter: 0
   waveMultiplier: 1
+  indicator: {fileID: 0}
 --- !u!1 &1358832764
 GameObject:
   m_ObjectHideFlags: 0
@@ -3982,6 +3987,7 @@ MonoBehaviour:
     cost: 1
     upgraded: 0
   discard: []
+  handMenu: {fileID: 0}
   cardObjs: []
   statuses: {fileID: 0}
   cardObject: {fileID: 4343740730075922494, guid: e868abb3c93396b40a24bfe80f88800b, type: 3}
@@ -5417,6 +5423,7 @@ MonoBehaviour:
   nextIndex: 0
   enemyCounter: 0
   waveMultiplier: 1
+  indicator: {fileID: 0}
 --- !u!4 &1949571633
 Transform:
   m_ObjectHideFlags: 0
@@ -5952,6 +5959,7 @@ MonoBehaviour:
     cost: 1
     upgraded: 0
   discard: []
+  handMenu: {fileID: 0}
   cardObjs: []
   statuses: {fileID: 0}
   cardObject: {fileID: 4343740730075922494, guid: e868abb3c93396b40a24bfe80f88800b, type: 3}
