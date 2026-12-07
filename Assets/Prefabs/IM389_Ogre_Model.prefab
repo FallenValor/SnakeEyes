@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IM389_Ogre_Model
       objectReference: {fileID: 0}
+    - target: {fileID: 7737312889452811113, guid: e9992e698718f29469c2d09816b3d8da, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 186846a73bfbc0a4c8d82b8d33aeddf8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

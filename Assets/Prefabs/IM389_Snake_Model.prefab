@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3121715762389804803, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 347a30958d82aa54bbb91eebb67137b9, type: 2}
     - target: {fileID: 919132149155446097, guid: 8bead697625a15a4e9fddb535865f3e1, type: 3}
       propertyPath: m_Name
       value: IM389_Snake_Model
