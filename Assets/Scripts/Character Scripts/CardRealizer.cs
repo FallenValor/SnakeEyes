@@ -14,7 +14,7 @@ using UnityEngine.U2D.IK;
 public class CardRealizer : MonoBehaviour
 {
     [SerializeField] public Player player;
-    [SerializeField] Enemy enemy;
+    [SerializeField] public Enemy enemy;
     [SerializeField] GameObject button;
     [SerializeField] GameObject button2;
     [SerializeField] GameObject upgradeCard;
@@ -25,10 +25,11 @@ public class CardRealizer : MonoBehaviour
     public float upgradeSpace = 200;
     [SerializeField] Canvas canvas;
     [SerializeField] GameObject winui;
+    [SerializeField] GameObject waveui;
     [SerializeField] List<GameObject> anims;
     [SerializeField] Canvas enemyCanvas;
     [SerializeField] Canvas playerCanvas;
-
+    [SerializeField] GameObject flash;
 
     int cardIndex = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -93,6 +94,8 @@ public class CardRealizer : MonoBehaviour
 
     private void PlayerTurnUpdate()
     {
+        button.SetActive(true);
+        button2.SetActive(true);
         if(player.Health <= 0)
         {
             Destroy(FindAnyObjectByType<DontDestroy>());
@@ -125,13 +128,15 @@ public class CardRealizer : MonoBehaviour
 
     private void EnemyRealization()
     {
+        //enemy.PoseFinish();
         if(enemy.Health > 0 && enemy.Frozen == 0)
         {
             switch (enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].action)
             {
                 case GameAction.Attack:
                     Attack(enemy, player, enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].value);
-                    enemy.AttackAnim();
+                    Instantiate(flash,playerCanvas.transform);
+                    //enemy.AttackAnim();
                     break;
                 case GameAction.Shield:
                     Shield(enemy, enemy.type[enemy.enemyCounter].actions[enemy.nextIndex].value);
@@ -147,6 +152,8 @@ public class CardRealizer : MonoBehaviour
 
     System.Collections.IEnumerator PlayerRealization()
     {
+        button.SetActive(false);
+        button2.SetActive(false);
         float delay = 0;
         for (int i = player.cards.Count - 1; i >= 0; i--)
         {
@@ -200,17 +207,17 @@ public class CardRealizer : MonoBehaviour
                     case GameAction.Fireball:
                         Fireball(player, enemy, player.cards[i].value);
                         delay = 0.3f;
-                        Instantiate(anims[5],playerCanvas.transform);
+                        Instantiate(anims[0],enemyCanvas.transform);
                         break;
                     case GameAction.Thunder:
                         Thunder(player, enemy, player.cards[i].value);
                         delay = 0.3f;
-                        Instantiate(anims[5],playerCanvas.transform);
+                        Instantiate(anims[0],enemyCanvas.transform);
                         break;
                     case GameAction.Prayer:
                         Prayer(enemy, player.cards[i].value);
                         delay = 0.3f;
-                        Instantiate(anims[5],playerCanvas.transform);
+                        Instantiate(anims[5],enemyCanvas.transform);
                         break;
                 }
                 yield return new WaitForSeconds(delay);
@@ -221,6 +228,9 @@ public class CardRealizer : MonoBehaviour
                 player.UpdateCards();
             }
         }
+        yield return new WaitForSeconds(1);
+        enemy.PoseFinish();
+        yield return new WaitForSeconds(1);
         EnemyRealization();
     }
 
@@ -417,13 +427,13 @@ public class CardRealizer : MonoBehaviour
                 up.GetComponent<CardUIObject>().card = new Card(GameAction.Feint, 2, 1);
                 break;
                 case 9:
-                up.GetComponent<CardUIObject>().card = new Card(GameAction.Thunder, 2, 1);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Thunder, 4, 2);
                 break;
                 case 10:
-                up.GetComponent<CardUIObject>().card = new Card(GameAction.Fireball, 2, 1);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Fireball, 4, 2);
                 break;
                 case 11:
-                up.GetComponent<CardUIObject>().card = new Card(GameAction.Prayer, 2, 1);
+                up.GetComponent<CardUIObject>().card = new Card(GameAction.Prayer, 1, 2);
                 break;
             }
             upgrades.Add(up);
@@ -480,6 +490,11 @@ public class CardRealizer : MonoBehaviour
     public void WinUI()
     {
         Instantiate(winui,canvas.transform);
+        enemy.waveMultiplier += 1;
+    }
+    public void WaveUI()
+    {
+        Instantiate(waveui,canvas.transform);
         enemy.waveMultiplier += 1;
     }
 

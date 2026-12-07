@@ -111,5 +111,9 @@ public class Combatant : MonoBehaviour
         {
             text.text += "\nFrozen: " + frozen;
         }
+        if(Prayer > 0)
+        {
+            text.text += "\nPrayer: " + pray;
+        }
     }
 }
