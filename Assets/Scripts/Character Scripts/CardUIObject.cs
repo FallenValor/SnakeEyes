@@ -119,7 +119,7 @@ public class CardUIObject : MonoBehaviour
                 break;
             case GameAction.Prayer:
                 nameText.text = "Prayer";
-                descriptionText.text = "Focus - You will recieve "+ (card.value * valChange).ToString() + " additional mana next turn.";
+                descriptionText.text = "Prayer - Adds "+ (card.value).ToString() + " Prayer point to enemy. Enemy takes as much damage as they have prayer points every turn until the end of the battle.";
                 cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
                 cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
                 break;
