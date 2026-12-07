@@ -105,6 +105,24 @@ public class CardUIObject : MonoBehaviour
                 cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
                 cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
                 break;
+            case GameAction.Thunder:
+                nameText.text = "Thunder";
+                descriptionText.text = "Thunder - Attack enemy for "+ (card.value).ToString() + " points of damage, and freeze them for " + (card.value / 4).ToString() + " turns.";
+                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
+                break;
+            case GameAction.Fireball:
+                nameText.text = "Fireball";
+                descriptionText.text = "Focus - You will recieve "+ (card.value * valChange).ToString() + " additional mana next turn.";
+                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
+                break;
+            case GameAction.Prayer:
+                nameText.text = "Prayer";
+                descriptionText.text = "Focus - You will recieve "+ (card.value * valChange).ToString() + " additional mana next turn.";
+                cardImage.GetComponent<UnityEngine.UI.Image>().sprite = cardSpriteSymbols[5];
+                cardColor.GetComponent<UnityEngine.UI.Image>().color = cardSpriteColors[4];
+                break;
 
         }
         valueText.text = (card.value * valChange).ToString();

@@ -14,6 +14,7 @@ public class Enemy : Combatant
     public int enemyCounter = 0;
     public int waveMultiplier = 1;
     GameObject model;
+    public ActionIndicator indicator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,14 +50,16 @@ public class Enemy : Combatant
         Health = type[enemyCounter].baseHealth;
         Attack = type[enemyCounter].attack;
         Defense = type[enemyCounter].defense;
-        string txt = "Next Action:\n";
+        string txt = "";
         switch(type[enemyCounter].actions[nextIndex].action)
         {
             case GameAction.Attack:
-            txt += "Attack, " + type[enemyCounter].actions[nextIndex].value.ToString() + " * " + Attack.ToString();
+            indicator.spriteIndex = 0;
+            //AttackPose();
             break;
             case GameAction.Shield:
-            txt += "Shield, " + type[enemyCounter].actions[nextIndex].value.ToString() + " * " + Defense.ToString();
+            indicator.spriteIndex = 1;
+            //AttackAnim();
             break;
         }
         CardString.text = txt;
