@@ -49,9 +49,12 @@ public class CardRealizer : MonoBehaviour
 
     private void EnemyTurnUpdate()
     {
+        enemy.StatusUpdate();
         if(enemy.Health <= 0)
         {
             player.EmptyHand();
+            enemy.StatusInit();
+            player.StatusInit();
             if (!enemy.waveIndexes.Contains(enemy.enemyCounter))
             {
                 enemy.enemyCounter += 1;
@@ -82,7 +85,6 @@ public class CardRealizer : MonoBehaviour
             }
             enemy.CardString.text = txt;
         }
-        enemy.StatusUpdate();
         if(enemy.Health > 0)
         {
             PlayerTurnUpdate();
@@ -289,8 +291,14 @@ public class CardRealizer : MonoBehaviour
     }
     void Fireball(Combatant attacker, Combatant defender, int val)
     {
-        defender.Health -= val * attacker.Attack;
-        defender.Frozen += val / 4;
+        if(defender.Armor > 0)
+        {
+            Attack(attacker,defender, val * 2);
+        }
+        if(defender.Armor == 0)
+        {
+            Attack(attacker,defender, val / 2);
+        }
     }
     void Prayer(Combatant defender, int val)
     {

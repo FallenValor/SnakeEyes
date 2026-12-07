@@ -73,6 +73,12 @@ public class Combatant : MonoBehaviour
     {
         
     }
+    public void StatusInit()
+    {
+        Evade = 0;
+        Frozen = 0;
+        Prayer = 0;
+    }
     public void StatusUpdate()
     {
         if(Evade > 0)
